@@ -1,0 +1,3 @@
+RETRY_LIMIT = 7
+TIMEOUT_SECONDS = 42
+BACKEND = "postgres"

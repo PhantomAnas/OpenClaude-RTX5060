@@ -1,0 +1,6 @@
+*.gguf
+*.log
+*.err
+__pycache__/
+.venv/
+venv/

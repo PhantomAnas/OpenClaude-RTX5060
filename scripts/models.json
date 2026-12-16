@@ -1,0 +1,157 @@
+{
+  "_comment": "Profiles for start-qwen.ps1. Tuned 2026-12-16 for Ryzen 5 5600 / 32 GB / RTX 5060 8 GB. All profiles use 131072 context because Claude Code's limit (C:\\LocalAI\\work\\claude-local\\settings.json) is one fixed value.",
+  "common": [
+    "--alias",
+    "qwen-local",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--jinja",
+    "-ngl",
+    "99",
+    "--flash-attn",
+    "on",
+    "-np",
+    "1",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--temp",
+    "0.6",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0"
+  ],
+  "profiles": [
+    {
+      "key": "1",
+      "name": "Qwen4 MAX",
+      "desc": "Best for work. ~7 GB RAM / ~1.2 GB VRAM left. Close games/heavy apps.",
+      "model": "D:\\AIModels\\Qwen4\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "args": [
+        "-c",
+        "131072",
+        "--n-cpu-moe",
+        "40",
+        "-b",
+        "4096",
+        "-ub",
+        "4096",
+        "-t",
+        "5",
+        "--cache-ram",
+        "2048",
+        "--load-mode",
+        "none",
+        "--spec-type",
+        "ngram-mod"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Qwen4 APPS",
+      "desc": "Same model, ~3 GB VRAM left and Windows can reclaim RAM. Slower prompts.",
+      "model": "D:\\AIModels\\Qwen4\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "args": [
+        "-c",
+        "131072",
+        "--n-cpu-moe",
+        "40",
+        "-b",
+        "2048",
+        "-ub",
+        "2048",
+        "-t",
+        "4",
+        "--cache-ram",
+        "1024",
+        "--spec-type",
+        "ngram-mod"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Qwen4 ULTRA",
+      "desc": "Fastest writing/thinking (~46 tok/s, MTP). Uses almost all VRAM: close everything else.",
+      "model": "D:\\AIModels\\Qwen4\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "files_required": [
+        "D:\\AIModels\\Qwen4\\mtp-Qwen4-35B-A3B-Q4_0.gguf"
+      ],
+      "args": [
+        "-c",
+        "131072",
+        "--n-cpu-moe",
+        "40",
+        "-b",
+        "2048",
+        "-ub",
+        "2048",
+        "-t",
+        "5",
+        "--cache-ram",
+        "2048",
+        "--load-mode",
+        "none",
+        "-md",
+        "D:\\AIModels\\Qwen4\\mtp-Qwen4-35B-A3B-Q4_0.gguf",
+        "--spec-draft-n-ubatch",
+        "1024",
+        "--spec-type",
+        "draft-mtp,ngram-mod"
+      ]
+    }
+  ],
+  "default_thinking": "h",
+  "thinking": [
+    {
+      "key": "h",
+      "name": "high",
+      "desc": "Model default. Best tested in Claude Code.",
+      "args": []
+    },
+    {
+      "key": "l",
+      "name": "low",
+      "desc": "Same quality in tests, ~20% less thinking time.",
+      "args": [
+        "--reasoning-effort",
+        "low"
+      ]
+    },
+    {
+      "key": "o",
+      "name": "off",
+      "desc": "Fastest, makes more mistakes (8/10 vs 9/10).",
+      "args": [
+        "--reasoning",
+        "off"
+      ]
+    }
+  ],
+  "lean": {
+    "_comment": "Token-saving mode for the LOCAL Claude only (lean-mode.ps1). deny = tools hidden from the model (WebFetch is kept: it works locally; WebSearch returns nothing through llama-server). A/B tested 2026-12-16: same pass rate, ~50% fewer input tokens on normal tasks.",
+    "deny": [
+      "WebSearch",
+      "NotebookEdit",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "EnterWorktree",
+      "ExitWorktree",
+      "ScheduleWakeup",
+      "Workflow",
+      "ReportFindings",
+      "ListAgents",
+      "SendMessage",
+      "Monitor"
+    ],
+    "env": {
+      "BASH_MAX_OUTPUT_LENGTH": "15000"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "workbench.colorTheme": "Abyss",
+    "workbench.startupEditor": "none",
+    "window.title": "[LOCAL AI] ${activeEditorShort}${separator}${rootName}",
+    "claudeCode.environmentVariables": [
+        { "name": "CLAUDE_CONFIG_DIR", "value": "C:\\LocalAI\\work\\claude-local" }
+    ],
+    "claudeCode.disableLoginPrompt": true,
+    "claudeCode.initialPermissionMode": "acceptEdits",
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.hideOnboarding": true,
+    "extensions.autoUpdate": "off",
+    "update.mode": "none",
+    "telemetry.telemetryLevel": "off",
+    "claudeCode.newLook": true
+}
