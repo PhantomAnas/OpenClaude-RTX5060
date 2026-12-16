@@ -103,6 +103,12 @@ Real Claude Code tests (write+tests, edit, multi-file research, run/fix bug, 100
 
 ---
 
+## Related: Qwen Chat (separate app, 2026-12-16)
+A standalone chatbot on the same model lives in **`E:\QwenChat`** (repo: github.com/PhantomAnas/QwenChat-RTX5060). It's fully separate: own engine copy `qwenchat-server.exe`, port 8090, own SearXNG (8889) and web-tools server (8899), desktop shortcuts **Qwen Chat** / **Stop Qwen Chat**. Only the model files in `D:\AIModels\Qwen4` are shared.
+Both can't run at once (RAM), so each launcher offers to stop the other's model first. `start-qwen.ps1` asks (Enter = stop Qwen Chat); the Qwen Chat launcher asks with a dialog.
+
+---
+
 ## Files
 
 | File | Purpose |

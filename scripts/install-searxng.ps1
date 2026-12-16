@@ -15,8 +15,8 @@ if (-not (Test-Path "$Src\searx\webapp.py")) {
     curl.exe -sSL -o $tgz "https://github.com/searxng/searxng/archive/$Commit.tar.gz"
     if ($LASTEXITCODE) { throw 'download failed' }
     New-Item -ItemType Directory -Force $Src | Out-Null
-    # utils/templates holds Linux server files whose names contain ':' (invalid on Windows) - not needed.
-    tar.exe -xzf $tgz -C $Src --strip-components=1 --exclude '*/utils/templates'
+    # Windows' own tar (Git's GNU tar would read C:\ as a remote host). utils/templates holds Linux server files whose names contain ':' (invalid on Windows) - not needed.
+    & "$env:SystemRoot\System32\tar.exe" -xzf $tgz -C $Src --strip-components=1 --exclude '*/utils/templates'
     if ($LASTEXITCODE) { throw 'extract failed' }
     Remove-Item $tgz
 }
