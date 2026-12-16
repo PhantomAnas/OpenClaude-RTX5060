@@ -117,6 +117,19 @@ if ($isUp) {
     Start-Sleep -Seconds 2
 }
 
+# Qwen Chat (E:\QwenChat, separate app) loads the same model: both at once would run out of RAM.
+$chat = Get-Process qwenchat-server -ErrorAction SilentlyContinue
+if ($chat) {
+    Show-ThisWindow
+    Write-Host '  Qwen Chat''s model is running (same RAM/VRAM). Stop it so this one can start?' -ForegroundColor Yellow
+    Write-Host '  * y) stop Qwen Chat    n) cancel      Enter or 10 s = y' -ForegroundColor DarkGray
+    if ((Read-Choice @('y','n') 'y' 10) -ne 'y') { Write-Host 'Cancelled.'; exit 1 }
+    $chat | Stop-Process -Force
+    Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'QwenChat\\(search_server\.py|searxng)' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Seconds 2
+}
+
 foreach ($f in @($sel.model) + @($sel.files_required)) { if ($f -and -not (Test-Path $f)) { Write-Host "Model file missing: $f"; exit 1 } }
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 $state = "$($sel.key)|$($th.key)"
